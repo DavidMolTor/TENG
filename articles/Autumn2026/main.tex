@@ -1,0 +1,242 @@
+\documentclass[a4paper,oneside,twocolumn]{article}
+\usepackage{graphicx,islab-resume,boxedminipage,fancyvrb,amsmath,amssymb,amsfonts}
+\usepackage{cases}
+\usepackage{listings}
+\usepackage{ascmac}
+\usepackage{framed}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{float}
+\usepackage{caption}
+
+\author{MOLINA TORO David}
+\seminar{2026 Autumn Semester Integrated System Design Seminar}
+\date{2026-12-18}
+\title{Preliminary Evaluation of a Modular Stacked FSS-TENG}
+\totalpage{6}
+\begin{document}
+\maketitle
+
+\section{Abstract}
+
+This work presents the development and preliminary evaluation of a modular rotational floating self-excited sliding triboelectric nanogenerator (FSS-TENG) composed of five rotor and five stator printed circuit boards (PCBs). The original 200 mm design was reduced to 100 mm boards, and a stackable structure was developed with an adjustable air gap of 0.10--0.25 mm, interchangeable spacers, pogo-pin interconnections, and redesigned stator supports, as shown in Figure \ref{fig:TestbenchCurrent}. A configurable test bench and stepper-motor drive were also implemented to support testing of the generator.
+
+Under manual rotation at 1.2, 2.3, and 4.7 Hz, the stacked generator produced peak-to-peak voltages of 17.5, 25.8, and 34.4 V, respectively, measured across a nominal 10 M$\Omega$ probe load without a voltage-multiplier or power management circuit. Current, transferred charge, and output power have not yet been characterized. The 50 \(\mu\)m polyamide film showed no visible damage after approximately 15 minutes of cumulative operation, although a wire-to-board connection failed. These preliminary results provide a basis for systematic electrical characterization, power management optimization, and integration of a low-power wireless monitoring system.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Testbench Current.jpg}}
+  \caption{Detailed view of the stacked FSS-TENG configuration in the current test bench.}
+  \label{fig:TestbenchCurrent}
+\end{figure}
+
+
+\section{Introduction}
+
+Triboelectric nanogenerators (TENGs) convert mechanical motion into electrical energy through charge transfer between materials with different triboelectric properties. They are of interest for low-power autonomous systems, particularly distributed sensor nodes in locations where conventional power sources are difficult to install or maintain \cite{FISCHER2012,LIN2013}. Their practical use remains challenging because their capacitance and source impedance vary during each mechanical cycle, while mechanical stability and surface wear affect long-term operation.
+
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{Images/Testbench Previous.png}
+  \caption{Model of the previous test bench for the 200 mm FSS-TENG.}
+  \label{fig:TestbenchPrevious}
+\end{figure}
+
+This work focuses on rotational floating self-excited sliding TENGs (FSS-TENGs). Unlike conventional sliding-mode TENGs, which rely on friction between triboelectric surfaces, floating-mode devices reduce direct contact and associated wear. FSS-TENGs add charge feedback to maintain or increase the surface charge, but require an excitation circuit such as a voltage multiplier \cite{NIU2015, LONG2021FSS}. The previous project stage developed an initial 200 mm rotor--stator pair and a test bench, as shown in Figure \ref{fig:TestbenchPrevious}. The present work reduces the board size, develops a modular five-pair rotor--stator assembly, and reports its preliminary mechanical and electrical evaluation.
+
+
+\section{Related Research}
+
+Recent rotational TENG studies have improved charge transfer through bipolar charge injection, secondary charge-pumping units, and electrode-geometry optimization \cite{XIA2025,SHAOBO2023,YOON2025}. Multilayer arrangements provide another route to increasing active generation area. For example, a three-layer crossing lateral-sliding TENG achieved a reported peak power of 3.93 mW and transferred charge of 600 nC \cite{LI2025CLS}. Although its operating principle differs from the FSS-TENG studied here, it supports the use of stacked structures to increase the active area.
+
+Power management is also critical because the TENG output has high and time-varying impedance. Reviewed approaches include passive rectification, inductor-assisted and switched-capacitor extraction, synchronized switching, and maximum-power-point tracking \cite{DU2025TENGPM,HOSSEINI2026}. Su et al. proposed a dual-output rectifier (DOR) that provides separate outputs for energy harvesting and self-powered switching; their prototype delivered maximum output powers 2.75 and 2.34 times those of a conventional full-wave rectifier at 2 and 3 Hz, respectively \cite{SU2024DOR}. This is a candidate for the present system, although its performance must be validated with the waveform and operating conditions of the rotary FSS-TENG.
+
+Spark-gap switching is an alternative for high-voltage sources. Wang et al. demonstrated a TENG energy-management system using an automatic spark switch, a pre-stage capacitor, and a transformer matched to the resulting pulses; the reported breakdown threshold was approximately 7.54 kV \cite{WANG2021SPARK}. A later hybrid electronic-spark architecture sought to improve discharge control and reduce stress on electronic switches \cite{LIUFU2025HESS}. These systems are relevant alternatives but require substantially higher voltages and additional insulation and circuit-design considerations.
+
+
+\section{Design and Implementation}
+
+This research involved multiple tasks related to the design, implementation, and continuation of the validation for the rotational FSS-TENG system. These stages focused on three main processes: integrating a controller for a stepper motor to manage the FSS-TENG's movement; designing the revised stator and rotor geometries and fabricating them using PCB technology; and constructing a more advanced test bench to conduct an initial experimental evaluation of the prototype.
+
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{Images/Board Comparison.png}
+  \caption{Model view of the 200 mm (left) and the 100 mm (right) stator boards.}
+  \label{fig:BoardComparison}
+\end{figure}
+
+\subsection{Reduced Size Generator PCBs}
+
+The original rotor and stator PCBs had a 200 mm diameter and 20 contacts per surface. To reduce board flexing and simplify stacking, the design was reduced to 100 mm and revised to eight contacts arranged as four opposing pairs, this can be appreciated in Figure \ref{fig:BoardComparison}. The rotor contacts are interconnected through a central hub, while double pins at the stator corners provide connections between boards. Dedicated footprints allow different pogo-pin components to be evaluated.
+
+The layout was also reviewed against IPC-2221B clearance criteria for high-voltage operation: 2.5 mm for exposed conductors and 0.8 mm for coated regions at 500 VDC \cite{IPC2221B}; these values require confirmation against the final materials and operating conditions.
+
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{Images/Stack Design.png}
+  \caption{Model view of the FSS-TENG stack with the 3D-printed supports and center hub.}
+  \label{fig:StackDesign}
+\end{figure}
+
+\subsection{Stacked Assembly}
+
+The prototype and target configuration comprise five rotor PCBs and five stator PCBs, shown in Figure \ref{fig:StackDesign}. Hubs connect the rotor stack to the shaft, while interchangeable spacers provide mechanical separation and support the pogo-pin connections.
+
+Spacers were fabricated in 0.1 mm increments, with nominal dimensions from 1.8 to 2.1 mm, shown in Figure \ref{fig:BoardSpacers}. Including the 1.6 mm PCB thickness, this provides an adjustable rotor--stator air gap of approximately 0.10--0.25 mm. The rotor and stator alignment must be maintained to ensure a uniform gap and prevent unintended contact.
+
+Two electrical configurations are supported. In regular mode, corresponding contact pairs are connected across the boards. In split mode, the stack is divided into separate groups, allowing one subset to act as the main generator and another as a charge-pumping or feedback stage. A 50 \(\mu\)m polyamide film was applied to the 20 PCB faces, with care taken to minimize overlap and keep the hub and corner regions clear.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Board Spacers.jpg}}
+  \caption{Set of spacers with different widths for testing multiple air-gap distances between boards.}
+  \label{fig:BoardSpacers}
+\end{figure}
+
+\subsection{Test Bench and Motor Drive}
+
+A configurable test bench was assembled from 30 mm aluminum extrusion profiles, providing an internal working area of approximately 300 mm by 270 mm. The NEMA 17 motor drives the rotor through a coupler, while bearings support the shaft and adjustable arms hold the stator assembly. The stator supports use triangular bracing and 3D-printed PLA. A static stress simulation in Autodesk Fusion, using load cases of 1, 2, and 5 times the reference force, reported a maximum displacement of 0.019 mm, shown in Figure \ref{fig:SupportSimulation}. Since the reference force was not specified, this result is preliminary rather than a complete mechanical validation.
+
+The initial TMC2209-based drive was affected by driver overheating, so a practical alternative using an Arduino and TB6600 driver was assembled and operated from a 32 V supply with current settings up to 2 A. The motor ran smoothly without missed steps during a constant-acceleration test, and the correct operation was monitored using a speed sweep of 0--5 Hz. Rocking of the generator assembly was also observed, indicating that speed-transition control and shaft alignment require further improvement.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Support Simulation.png}}
+  \caption{Model view of the simulation results for the stacked generator supports with exaggerated deformation.}
+  \label{fig:SupportSimulation}
+\end{figure}
+
+
+\section{Experimental Results}
+
+This section presents the experimental evaluation of the developed FSS-TENG, covering both the initial prototype and the new stacked configuration. The results include preliminary electrical measurements, mechanical observations, and durability assessments. Particular attention is given to the limitations of the current testing setup, shown in Figure \ref{fig:MeasurementRig}, and the aspects requiring further characterization.
+
+\subsection{Preliminary Measurements}
+
+The previous article reported peak-to-peak voltages from 11.4 to 32.6 V for the initial single-pair prototype over rotational speeds of 0.5--5.0 Hz, shown in Table \ref{tab:PreviousPrototype}. These measurements provide a reference for the earlier design, but should not be directly compared with the new stack because the test conditions and measurement configurations were not identical.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Measurement Rig.jpg}}
+  \caption{Voltage measurement setup for the 100 mm stacked FSS-TENG.}
+  \label{fig:MeasurementRig}
+\end{figure}
+
+Preliminary tests of the original 200 mm boards revealed a non-uniform rotor--stator gap, attributed to PCB flatness and copper-distribution differences. Reducing the gap also increased friction between the polyamide surfaces. These issues motivated the reduced-size PCB design and the adjustable support structure; the measurements from this setup are not used to quantify the performance of the new stack.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{|c|c|}
+  \hline
+  \textbf{Rotation freq. (Hz)} & \textbf{Voltage $V_{\mathrm{pp}}$ (V)} \\
+  \hline
+  0.5 & 11.4 \\ \hline
+  1.7 & 14.5 \\ \hline
+  3.3 & 21.9 \\ \hline
+  5.0 & 32.6 \\ \hline
+  \end{tabular}
+  \caption{Reference measurements from the initial FSS-TENG prototype.}
+  \label{tab:PreviousPrototype}
+\end{table}
+
+\subsection{Stacked Generator Results}
+
+The stacked generator was tested in November 2026 by manual rotation because the available motor drive could not reliably power the assembly at that stage. The stator terminals were connected in parallel and measured directly using a Keysight MSO-X 4034A oscilloscope with a 10:1 probe. The oscilloscope input was set to 1 M$\Omega$, while the probe presented a nominal 10 M$\Omega$ resistance at its tip and acted as the only external load. No voltage multiplier or power management circuit was connected, and current, transferred charge, and output power were not measured.
+
+The measured voltage increased across the tested rotational-frequency range, reaching 34.4 V peak-to-peak at 4.7 Hz, more results visible in Table \ref{tab:StackedTENGTest}. However, manual speed control limits repeatability, and the absence of current, charge, and load-sweep measurements means that output power and the benefit of stacking have not yet been established.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{|c|c|}
+  \hline
+  \textbf{Rotation freq. (Hz)} & \textbf{Voltage $V_{\mathrm{pp}}$ (V)} \\
+  \hline
+  1.2  & 17.5 \\ \hline
+  2.3  & 25.8 \\ \hline
+  4.7  & 34.4 \\ \hline
+  \end{tabular}
+  \caption{Preliminary voltage measurements of the stacked generator under manual rotation and a nominal 10 M$\Omega$ probe load.}
+  \label{tab:StackedTENGTest}
+\end{table}
+
+\subsection{Durability and Mechanical Issues}
+
+The 50 \(\mu\)m polyamide film showed no visible damage after approximately 15 minutes of cumulative operation, as shown in Figure \ref{fig:FilmDamage}. This short test is insufficient to establish long-term durability. A wire-to-board connection also failed, shown in Figure \ref{fig:SolderDamage}. The damage included the contact pad and an exposed via, indicating a need for better strain relief and a more robust electrical interface.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Film Damage.jpg}}
+  \caption{Detailed view of the polyamide film on the boards showing no visible degradation.}
+  \label{fig:FilmDamage}
+\end{figure}
+
+Additional pogo-pin connections are being considered to reduce mechanical stress and improve serviceability for the board-to-wire connections. The observed rocking and alignment issues must also be resolved before repeatable air-gap and performance measurements can be obtained.
+
+
+\section{Power Management}
+
+The power management design must distinguish between charge excitation and energy extraction. A diode-capacitor voltage-multiplier ladder is being considered to build up voltage and feed charge back into the FSS-TENG. A separate rectifier or switching network is required to transfer harvested energy to storage or a load \cite{DU2025TENGPM,HOSSEINI2026}.
+
+The DOR proposed by Su et al. is the main candidate for the output interface. It provides separate rectified outputs for energy harvesting and self-powered switching; its reported maximum output power was 2.75 and 2.34 times that of a conventional full-wave rectifier at 2 and 3 Hz, respectively \cite{SU2024DOR}. Its suitability for the present generator will depend on the measured waveform, source capacitance, switching losses, and energy consumed by the control function.
+
+\begin{figure} [H]
+  \centering
+  \setlength{\fboxrule}{0.5pt}
+  \setlength{\fboxsep}{0pt}
+  \fbox{\includegraphics[width=0.95\columnwidth]{Images/Solder Damage.jpg}}
+  \caption{Detailed view of the damaged board with a missing pad showing the exposed via beneath.}
+  \label{fig:SolderDamage}
+\end{figure}
+
+A spark-gap alternative could be considered if voltage accumulation produces sufficient potential. The reported system by Wang et al. uses a capacitor and an automatic spark switch with a breakdown threshold of approximately 7.54 kV, followed by a transformer matched to the discharge pulse \cite{WANG2021SPARK}. Hybrid electronic-spark switching has also been proposed to improve discharge control \cite{LIUFU2025HESS}. Since the maximum voltage currently measured from the prototype is 34.4 V peak-to-peak, this approach would require substantial voltage accumulation and careful high-voltage insulation. It is therefore less suitable as the first implementation than the DOR.
+
+The initial evaluation should compare a conventional full-wave rectifier with the DOR, while treating the multiplier as a separate excitation stage. Relevant metrics include energy per cycle, average load power, conversion efficiency, start-up behavior, leakage, and control consumption. Published efficiency values vary across architectures and test conditions, so they provide context but cannot be directly transferred to the present prototype \cite{HOSSEINI2026}.
+
+
+\section{Conclusions}
+
+This semester's work produced a modular five-pair rotor--stator FSS-TENG using 100 mm PCBs, an adjustable 0.10--0.25 mm air gap, interchangeable spacers, and configurable electrical connections. A more rigid test platform and a TB6600-based motor drive were also implemented. Preliminary manual tests produced up to 34.4 V peak-to-peak at 4.7 Hz across a nominal 10 M$\Omega$ probe load. The generator's output power and the benefit of stacking remain unquantified because current and charge measurements have not yet been performed. The polyamide film showed no visible damage during approximately 15 minutes of operation, but mechanical alignment and electrical connection reliability require further work.
+
+\begin{figure} [H]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{Images/Configuration Diagram.png}
+  \caption{Diagram of two possible configurations for the FSS-TENG stack. a) All generator boards connected as a single unit. b) Divided generator board arrangement so that the output can be split between multiple loads.}
+  \label{fig:ConfigurationDiagram}
+\end{figure}
+
+
+\section{Future Work}
+
+Future work will focus on improving the generator's electrical performance and demonstrating its suitability for autonomous applications. The main objectives include the systematic characterization of the stacked structure, the implementation of an optimized power-management circuit (following some generator configurations like the examples shown in Figure \ref{fig:ConfigurationDiagram}), and the development of a self-powered wireless monitoring system.
+
+\subsection{Generator Characterization}
+
+The five-pair rotor--stator generator will be tested under controlled rotational speeds and repeatable mechanical conditions. Shaft alignment and rocking must first be improved. Voltage, current, transferred charge, and load-dependent power will then be measured while varying rotational speed, air gap, number of active boards, and regular or split electrical configuration. Repeated measurements will be used to assess repeatability and determine whether stacking improves performance over the original design.
+
+\subsection{Power Management Optimization}
+
+A diode-capacitor multiplier will be evaluated for charge excitation, while the DOR will be investigated as the primary energy-extraction interface. Its performance will be compared with a conventional full-wave rectifier using energy per cycle, average output power, efficiency, start-up behavior, and control consumption. A spark-gap architecture will remain a secondary option if the measured voltage and charge levels justify the additional step-up, transformer, and insulation requirements.
+
+\subsection{Self-Powered Monitoring System}
+
+The final objective is a TENG-powered monitoring node combining a low-power Nordic microcontroller with a Semtech LoRa transceiver. The node will acquire sensor data, perform local processing and inference, and transmit compact results wirelessly. An energy-storage element and low-duty-cycle operation will be required to accommodate radio-transmission peaks. The complete system will be evaluated for autonomous operation under intermittent mechanical excitation.
+
+
+\vspace{0.5cm}
+\bibliography{ref}
+\bibliographystyle{IEEEtran}
+\end{document}
